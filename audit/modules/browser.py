@@ -2,18 +2,17 @@ from pathlib import Path
 import shutil
 
 from shared.inventory import save_inventory
-import re
 
 PLUGIN = {
     "name": "browsers",
-    "description": "Backup browser data, bookmarks and preferences (Chrome/Arc)",
+    "description": "Backup browser data, bookmarks and preferences (Chrome/Vivaldi)",
     "requires_password": False,
     "has_restore": True,
     "restore_items": [
         "bookmarks",
         "preferences",
         "extensions_list",
-        "arc_workspaces"
+        "vivaldi_profiles"
     ]
 }
 
@@ -93,8 +92,7 @@ def backup_browser_data(context, browser_name, base_path):
 def backup(context):
     result = {
         "chrome": [],
-        "arc": [],
-        "arc_special_files": []
+        "vivaldi": []
     }
 
     # ============================================================
@@ -104,32 +102,10 @@ def backup(context):
     result["chrome"] = backup_browser_data(context, "Chrome", chrome_path)
 
     # ============================================================
-    # 2. BACKUP ARC BROWSER
+    # 2. BACKUP VIVALDI
     # ============================================================
-    arc_base = Path.home() / "Library" / "Application Support" / "Arc"
-    arc_user_data = arc_base / "User Data"
-    
-    if not arc_user_data.exists() and arc_base.exists():
-        # A seconda della versione, Arc potrebbe non avere la subfolder "User Data"
-        arc_user_data = arc_base
-        
-    result["arc"] = backup_browser_data(context, "Arc", arc_user_data)
-
-    # ============================================================
-    # 3. FILE SPECIFICI DI ARC (Spazi, Sidebar, Finestre)
-    # ============================================================
-    if arc_base.exists():
-        arc_dest_base = context.config.parent / "files" / "browsers" / "arc"
-        arc_dest_base.mkdir(parents=True, exist_ok=True)
-        
-        # Arc usa dei file json nella root per salvare la struttura della sidebar
-        for storable in arc_base.glob("Storable*.json"):
-            # Arc keeps timestamped historical snapshots beside the current
-            # files. Keep only the current canonical state for migration.
-            if re.search(r"\.\d{4}-\d{2}-\d{2}-", storable.name):
-                continue
-            shutil.copy2(storable, arc_dest_base / storable.name)
-            result["arc_special_files"].append(storable.name)
+    vivaldi_path = Path.home() / "Library" / "Application Support" / "Vivaldi"
+    result["vivaldi"] = backup_browser_data(context, "Vivaldi", vivaldi_path)
 
     # ============================================================
     # 4. SALVATAGGIO INVENTARIO E ARTEFATTI
@@ -139,10 +115,7 @@ def backup(context):
         context.register_artifact(browsers_base_dir)
 
     inventory_file = save_inventory(context, "browsers", result)
-    profile_count = len(result["chrome"]) + len(result["arc"])
-    print(
-        f"Browser backup completed: {profile_count} profiles and "
-        f"{len(result['arc_special_files'])} Arc special files saved."
-    )
+    profile_count = len(result["chrome"]) + len(result["vivaldi"])
+    print(f"Browser backup completed: {profile_count} Chrome/Vivaldi profiles saved.")
 
     return result

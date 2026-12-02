@@ -3,7 +3,7 @@ from pathlib import Path
 
 PLUGIN = {
     "name": "browser",
-    "description": "Restore configurations, profiles and passwords for Arc and Chrome"
+    "description": "Restore configurations, profiles and passwords for Chrome and Vivaldi"
 }
 
 def restore_browser_data(context, browser_name, app_support_path):
@@ -44,5 +44,5 @@ def restore(context):
     # Ripristina Google Chrome
     restore_browser_data(context, "chrome", "Google/Chrome")
     
-    # Ripristina Arc
-    restore_browser_data(context, "arc", "Arc")
+    # Restore Vivaldi
+    restore_browser_data(context, "vivaldi", "Vivaldi")

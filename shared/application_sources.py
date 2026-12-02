@@ -5,7 +5,6 @@ DOWNLOAD_URLS = {
     "Alfred 5": "https://www.alfredapp.com/",
     "Android Studio": "https://developer.android.com/studio",
     "AnyDesk": "https://anydesk.com/en/downloads/mac-os",
-    "Arc": "https://arc.net/download",
     "Arduino IDE": "https://www.arduino.cc/en/software/",
     "balenaEtcher": "https://etcher.balena.io/",
     "Battle.net": "https://download.battle.net/en-us/desktop",

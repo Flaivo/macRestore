@@ -14,7 +14,7 @@ The standard flow discovers and records:
 
 - IDE settings, keybindings, snippets and extension lists;
 - application inventory, Homebrew casks and a Brewfile;
-- Chrome and Arc profiles, bookmarks, preferences, password databases and Arc's current special files;
+- Chrome and Vivaldi profiles, bookmarks, preferences and password databases;
 - shell, Git, Node.js, npm/pnpm and development configuration;
 - selected Git-ignored project files such as `.env`, copied individually rather than as a home-directory tree;
 - Android keystores and AVD configuration, iOS simulator inventory and recreation instructions;
@@ -43,7 +43,7 @@ The optional `disk_usage` audit module is available for inventory purposes but i
 
 ### Applications and consistency
 
-The backup warns or blocks when affected applications are open. Close Arc, Chrome, Obsidian, AnyDesk, TeamViewer, Termius, FileZilla, MySQL Workbench and other affected applications before the final backup and before a live restore. The override `MAC_RESTORE_ALLOW_OPEN_APPS=1` exists for advanced use, but is not recommended for a migration backup.
+The backup warns or blocks when affected applications are open. Close Vivaldi, Chrome, Obsidian, AnyDesk, TeamViewer, Termius, FileZilla, MySQL Workbench and other affected applications before the final backup and before a live restore. The override `MAC_RESTORE_ALLOW_OPEN_APPS=1` exists for advanced use, but is not recommended for a migration backup.
 
 ### Requirements
 
@@ -152,7 +152,7 @@ The system inventory records CUPS printer queues with `lpstat -v`, `lpstat -p` a
 | -------------- | ------------------------------------------------------------------ | ----------------------------------------------------- |
 | `antigravity`  | IDE settings and extension list                                    | Settings injected; extensions listed for installation |
 | `applications` | Installed apps and casks                                           | Inventory exported by `system_lists`                  |
-| `browser`      | Chrome/Arc preferences, bookmarks, passwords and Arc special files | Direct copy; close browsers first                     |
+| `browser`      | Chrome/Vivaldi preferences, bookmarks and passwords                | Direct copy; close browsers first                     |
 | `development`  | Shell dotfiles and runtime inventory                              | Direct copy with pre-restore protection               |
 | `git`          | `.gitconfig`                                                       | Direct copy with pre-restore protection               |
 | `git_ignored`  | Git-ignored local project files only                               | Individual file restore; no clone, pull or full-home copy |
@@ -173,6 +173,14 @@ The system inventory records CUPS printer queues with `lpstat -v`, `lpstat -p` a
 ### Development and tests
 
 Modules are discovered dynamically. Add audit modules under `audit/modules/` and matching restore modules under `restore/modules/`. Preserve the plugin contract and keep dry-run side-effect free.
+
+Install the development and runtime dependencies from `requirements.txt`:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+The supported dependency ranges are `pytest>=8.0,<10.0` and `cryptography>=42.0,<52.0`. The test suite has been verified with pytest 9.2.0 and cryptography 51.0.0.
 
 Run the project checks before committing:
 
@@ -196,7 +204,7 @@ Il flusso standard rileva e salva:
 
 - impostazioni IDE, scorciatoie, snippet ed elenco delle estensioni;
 - inventario applicazioni, cask Homebrew e Brewfile;
-- profili Chrome e Arc, preferenze, segnalibri, database password e file speciali correnti di Arc;
+- profili Chrome e Vivaldi, preferenze, segnalibri e database password;
 - configurazioni della shell, Git, Node.js, npm/pnpm e ambiente di sviluppo;
 - file locali ignorati da Git, come `.env`, copiati singolarmente e non come intero albero della home;
 - keystore Android, configurazioni AVD, inventario simulatori iOS e istruzioni di ricostruzione;
@@ -225,7 +233,7 @@ Il modulo opzionale `disk_usage` è disponibile per l'inventario ma non fa parte
 
 ### Applicazioni aperte e consistenza
 
-Il backup avvisa o blocca l'operazione quando sono aperte applicazioni coinvolte. Prima del backup finale e del restore reale chiudi Arc, Chrome, Obsidian, AnyDesk, TeamViewer, Termius, FileZilla, MySQL Workbench e le altre applicazioni interessate. La variabile `MAC_RESTORE_ALLOW_OPEN_APPS=1` consente un override per utenti esperti, ma non è consigliata per il backup di migrazione.
+Il backup avvisa o blocca l'operazione quando sono aperte applicazioni coinvolte. Prima del backup finale e del restore reale chiudi Vivaldi, Chrome, Obsidian, AnyDesk, TeamViewer, Termius, FileZilla, MySQL Workbench e le altre applicazioni interessate. La variabile `MAC_RESTORE_ALLOW_OPEN_APPS=1` consente un override per utenti esperti, ma non è consigliata per il backup di migrazione.
 
 ### Requisiti
 
@@ -320,6 +328,14 @@ Nella stessa cartella viene creato `BOOTSTRAP_MAC.sh`, che coordina gli script d
 ### Sviluppo e test
 
 I moduli vengono scoperti dinamicamente. I moduli di backup vanno in `audit/modules/`, quelli di restore in `restore/modules/`. Il dry-run deve rimanere privo di effetti collaterali.
+
+Installa le dipendenze di runtime e sviluppo da `requirements.txt`:
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+Gli intervalli supportati sono `pytest>=8.0,<10.0` e `cryptography>=42.0,<52.0`. La suite è stata verificata con pytest 9.2.0 e cryptography 51.0.0.
 
 Prima di ogni commit esegui:
 

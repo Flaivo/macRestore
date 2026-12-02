@@ -5,7 +5,7 @@ import subprocess
 
 APPLICATIONS = {
     "Google Chrome": "Google Chrome",
-    "Arc": "Arc",
+    "Vivaldi": "Vivaldi",
     "Obsidian": "Obsidian",
     "MySQL Workbench": "MySQLWorkbench",
     "Termius": "Termius",

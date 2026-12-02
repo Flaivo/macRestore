@@ -5,7 +5,7 @@ from shared.inventory import save_inventory
 
 PLUGIN = {
     "name": "passwords",
-    "description": "Backup keychains and browser password databases (Chrome/Arc)",
+    "description": "Backup keychains and browser password databases (Chrome/Vivaldi)",
     "requires_password": False,
     "has_restore": False,
     "restore_items": []
@@ -50,7 +50,7 @@ def backup(context):
         "keychain_files": [],
         "browsers": {
             "chrome": [],
-            "arc": []
+            "vivaldi": []
         }
     }
 
@@ -79,16 +79,11 @@ def backup(context):
     result["browsers"]["chrome"] = chrome_profiles
 
     # ============================================================
-    # 3. BACKUP ARC BROWSER
+    # 3. BACKUP VIVALDI
     # ============================================================
-    # Arc solitamente incapsula i dati Chromium in "User Data"
-    arc_path = Path.home() / "Library" / "Application Support" / "Arc" / "User Data"
-    if not arc_path.exists():
-        # Fallback nel caso la struttura sia leggermente diversa
-        arc_path = Path.home() / "Library" / "Application Support" / "Arc"
-        
-    arc_profiles = backup_browser_passwords(context, "Arc", arc_path)
-    result["browsers"]["arc"] = arc_profiles
+    vivaldi_path = Path.home() / "Library" / "Application Support" / "Vivaldi"
+    vivaldi_profiles = backup_browser_passwords(context, "Vivaldi", vivaldi_path)
+    result["browsers"]["vivaldi"] = vivaldi_profiles
 
     # ============================================================
     # 4. SALVATAGGIO INVENTARIO E ARTEFATTI
